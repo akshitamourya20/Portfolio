@@ -473,15 +473,14 @@ function sendMailPayload(e) {
     }
     
     // EmailJS Send Form API
-    // Parameters: emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formElement)
-    // Replace service ID "service_x" and template ID "template_x" with your custom ones
-    emailjs.sendForm('service_ep156s4', 'template_5t3m08d', e.target)
+    // Parameters: emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', '#myForm', 'YOUR_PUBLIC_KEY')
+    emailjs.sendForm('service_ep156s4', 'template_5t3m08d', '#contactForm', 'F30q2eG2r_u4B-s8z')
         .then((result) => {
             console.log('API Transmission Success:', result.text);
             
             // Visual success indicator
             if (successAlert) successAlert.classList.add('show-active');
-            e.target.reset(); // Clear all form inputs
+            document.getElementById('contactForm').reset(); // Clear all form inputs
             
             // Auto dismiss alert after 6 seconds
             setTimeout(() => {
